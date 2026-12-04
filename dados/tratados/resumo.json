@@ -1,0 +1,208 @@
+{
+ "registros_brutos": {
+  "sisbra_clean": 5571,
+  "usp_fdsn": 1611,
+  "usgs": 6268
+ },
+ "sem_coordenadas": 1,
+ "situacao_todos": {
+  "terra (UF)": 5014,
+  "país vizinho": 1554,
+  "mar (até 370 km da costa)": 340,
+  "oceano (além de 370 km)": 273
+ },
+ "brasil_total": 5354,
+ "brasil_sem_magnitude": 314,
+ "brasil_abaixo_limiar": 2589,
+ "mapa_total": 2451,
+ "mapa_por_fonte": {
+  "SISBRA v2024May09 (CLEAN)": 2349,
+  "USP-FDSN 2024–2026 (preliminar)": 102
+ },
+ "mapa_por_periodo": {
+  "instrumental": 2160,
+  "histórico": 291
+ },
+ "mapa_por_situacao": {
+  "terra (UF)": 2255,
+  "mar (até 370 km da costa)": 196
+ },
+ "mapa_por_classe_mag": {
+  "3,0–3,9": 1144,
+  "2,5–2,9": 1089,
+  "4,0–4,9": 172,
+  "5,0–5,9": 33,
+  "≥ 6,0": 13
+ },
+ "mapa_por_classe_prof": {
+  "não informada": 2113,
+  "rasa (< 70 km)": 275,
+  "profunda (≥ 300 km)": 45,
+  "intermediária (70–300 km)": 18
+ },
+ "mapa_por_classe_prof_mapa": {
+  "rasa presumida": 2091,
+  "rasa (< 70 km)": 275,
+  "profunda (≥ 300 km)": 45,
+  "não informada": 22,
+  "intermediária (70–300 km)": 18
+ },
+ "prof_conhecida_leste_68": {
+  "n": 262,
+  "mediana_km": 2.0,
+  "p90_km": 6.0,
+  "max_km": 45.0
+ },
+ "mapa_ano_min": 1724,
+ "mapa_ano_max": 2026,
+ "terra_por_regiao": {
+  "Nordeste": 695,
+  "Sudeste": 566,
+  "Norte": 496,
+  "Centro-Oeste": 423,
+  "Sul": 75
+ },
+ "contexto_total": 6213,
+ "contexto_por_classe_prof": {
+  "rasa (< 70 km)": 4056,
+  "intermediária (70–300 km)": 2029,
+  "profunda (≥ 300 km)": 128
+ },
+ "maiores": [
+  {
+   "data": "2024-01-20",
+   "mag": 6.6,
+   "prof_km": 661.0836792,
+   "uf": "AM",
+   "situacao": "terra (UF)",
+   "localidade": "Western Brazil",
+   "fonte": "USP-FDSN 2024–2026 (preliminar)"
+  },
+  {
+   "data": "2010-05-24",
+   "mag": 6.5,
+   "prof_km": 581.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Acre",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2015-11-26",
+   "mag": 6.4,
+   "prof_km": 609.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Peru-Brazil Border",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2002-10-12",
+   "mag": 6.4,
+   "prof_km": 516.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Acre",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "1989-05-05",
+   "mag": 6.4,
+   "prof_km": 593.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Feijo'",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2003-06-20",
+   "mag": 6.4,
+   "prof_km": 556.0,
+   "uf": "AM",
+   "situacao": "terra (UF)",
+   "localidade": "Acre",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "1955-01-31",
+   "mag": 6.3,
+   "prof_km": NaN,
+   "uf": "MT",
+   "situacao": "terra (UF)",
+   "localidade": "SA. TOMBADOR",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2019-01-05",
+   "mag": 6.3,
+   "prof_km": 575.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Western Brazil",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2022-06-08",
+   "mag": 6.3,
+   "prof_km": 610.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Peru-Brazil Brdr",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2015-11-26",
+   "mag": 6.2,
+   "prof_km": 605.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Jordao",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "2024-01-28",
+   "mag": 6.2,
+   "prof_km": 651.7073364,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Western Brazil",
+   "fonte": "USP-FDSN 2024–2026 (preliminar)"
+  },
+  {
+   "data": "2007-07-21",
+   "mag": 6.1,
+   "prof_km": 632.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Amazonas",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "1955-03-01",
+   "mag": 6.1,
+   "prof_km": NaN,
+   "uf": "",
+   "situacao": "mar (até 370 km da costa)",
+   "localidade": "Frente a VITORIA",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "1989-12-03",
+   "mag": 5.9,
+   "prof_km": 153.0,
+   "uf": "AC",
+   "situacao": "terra (UF)",
+   "localidade": "Cruzeiro Sul",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  },
+  {
+   "data": "1939-06-28",
+   "mag": 5.9,
+   "prof_km": NaN,
+   "uf": "",
+   "situacao": "mar (até 370 km da costa)",
+   "localidade": "TUBARAO",
+   "fonte": "SISBRA v2024May09 (CLEAN)"
+  }
+ ]
+}

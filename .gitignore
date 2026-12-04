@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+# pasta extraída do ZIP do SISBRA (os scripts leem direto do ZIP)
+dados/brutos/sisbra_v2024May09/
