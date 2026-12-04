@@ -3,49 +3,49 @@
 
 ![Mapa dos sismos no Brasil, 1724–2026](saida/mapa_sismos_brasil.png)
 
-Este é o meu trabalho para o exercício de criação de mapa temático da disciplina **Banco de Dados Geográficos**.
+Este é o nosso trabalho para o exercício de criação de mapa temático da disciplina **Banco de Dados Geográficos**.
 
 📄 [Versão em PDF entregue no Moodle](saida/Mapa_Tematico_Sismos_Brasil.pdf)
 
 ---
 
-## Por que escolhi este tema
+## Por que escolhemos este tema
 
-Quase todo mundo acredita que no Brasil não tem terremoto, e eu quis testar essa ideia com dados. O país fica no meio da placa Sul-Americana, longe das bordas onde acontecem os grandes terremotos. Mesmo assim, o Brasil tem um catálogo oficial de sismos, mantido há décadas pelo Centro de Sismologia da USP.
+Quase todo mundo acredita que no Brasil não tem terremoto, e decidimos testar essa ideia com dados. O país fica no meio da placa Sul-Americana, longe das bordas onde acontecem os grandes terremotos. Mesmo assim, o Brasil tem um catálogo oficial de sismos, mantido há décadas pelo Centro de Sismologia da USP.
 
 Esse dado combina com a proposta do exercício por três motivos:
 - é pouco conhecido do público;
 - é atual: os registros vão até dezembro de 2026;
 - cada sismo tem localização precisa, com latitude, longitude e profundidade.
 
-## Os dados que usei
+## Os dados que usamos
 
 - **Catálogo Sísmico Brasileiro (SISBRA), versão v2024May09**, do Centro de Sismologia da USP. Traz os sismos de 1720 a 2023 com data, coordenadas, profundidade, magnitude e categoria (histórico ou instrumental).
-- **Serviço de dados sismológicos (FDSN) da USP.** Com ele completei o catálogo com os eventos de janeiro de 2024 até 4 de dezembro de 2026, que ainda são preliminares.
-- **Catálogo do USGS**, o serviço geológico dos Estados Unidos. Usei os sismos de magnitude 5 ou mais nos países vizinhos e nos oceanos, só para dar contexto.
+- **Serviço de dados sismológicos (FDSN) da USP.** Com ele completamos o catálogo com os eventos de janeiro de 2024 até 4 de dezembro de 2026, que ainda são preliminares.
+- **Catálogo do USGS**, o serviço geológico dos Estados Unidos. Usamos os sismos de magnitude 5 ou mais nos países vizinhos e nos oceanos, só para dar contexto.
 - **Malha das unidades da federação do IBGE**, para saber em qual estado cada sismo aconteceu.
 - **Países do Natural Earth e limites de placas tectônicas de Bird (2003)**, para o mapa de fundo.
 
-Antes de usar o catálogo da USP, conferi a integridade dos arquivos com os códigos MD5 publicados junto com ele.
+Antes de usar o catálogo da USP, conferimos a integridade dos arquivos com os códigos MD5 publicados junto com ele.
 
-## Como preparei os dados
+## Como preparamos os dados
 
-1. **Seleção.** Usei a versão "limpa" do catálogo, que deixa de fora quatro tipos de registro:
+1. **Seleção.** Usamos a versão "limpa" do catálogo, que deixa de fora quatro tipos de registro:
    - eventos duvidosos;
    - eventos repetidos;
    - sismos dos Andes que foram apenas sentidos no Brasil;
    - localizações com erro acima de 100 km.
-2. **Padronização.** Juntei o catálogo com os eventos de 2024–2026 usando os mesmos campos. Valores que no catálogo significam "sem informação", como profundidade 0,0, viraram nulos.
-3. **Junção espacial.** Com um teste de ponto-em-polígono, descobri em qual estado cai cada epicentro. Os que ficaram fora de todos os estados foram classificados como *mar (até 370 km da costa)*, *país vizinho* ou *oceano*.
+2. **Padronização.** Juntamos o catálogo com os eventos de 2024–2026 usando os mesmos campos. Valores que no catálogo significam "sem informação", como profundidade 0,0, viraram nulos.
+3. **Junção espacial.** Com um teste de ponto-em-polígono, descobrimos em qual estado cai cada epicentro. Os que ficaram fora de todos os estados foram classificados como *mar (até 370 km da costa)*, *país vizinho* ou *oceano*.
 4. **Filtro.** No mapa ficaram os **2.451 sismos com magnitude ≥ 2,5** em terra ou no mar até 370 km da costa. Abaixo desse valor, o registro depende demais de haver estações sismográficas por perto.
 5. **Classes.**
    - Magnitude: 2,5–2,9 · 3,0–3,9 · 4,0–4,9 · 5,0–5,9 · ≥ 6,0.
    - Profundidade do foco: rasa (< 70 km), intermediária (70–300 km) e profunda (≥ 300 km).
 6. **Profundidade ausente.** 86% dos sismos não têm a profundidade calculada.
-   - A leste de 68° O, os focos com profundidade conhecida têm mediana de apenas 2 km. Por isso tratei os sem profundidade dessa região como rasos presumidos.
-   - No extremo oeste (Acre e oeste do Amazonas) há sismos de todas as profundidades. Lá deixei como "não informada".
-7. **Agregação por estado.** Contei os sismos rasos de cada UF e calculei a densidade por 100 mil km². Calculei as áreas na projeção equivalente de Albers e comparei com as áreas oficiais do IBGE: a diferença ficou abaixo de 0,01%.
-8. **Contexto.** Dos sismos do USGS, usei só os que estão fora do território brasileiro, para nenhum evento aparecer duas vezes.
+   - A leste de 68° O, os focos com profundidade conhecida têm mediana de apenas 2 km. Por isso tratamos os sem profundidade dessa região como rasos presumidos.
+   - No extremo oeste (Acre e oeste do Amazonas) há sismos de todas as profundidades. Lá deixamos como "não informada".
+7. **Agregação por estado.** Contamos os sismos rasos de cada UF e calculamos a densidade por 100 mil km². Calculamos as áreas na projeção equivalente de Albers e comparamos com as áreas oficiais do IBGE: a diferença ficou abaixo de 0,01%.
+8. **Contexto.** Dos sismos do USGS, usamos só os que estão fora do território brasileiro, para nenhum evento aparecer duas vezes.
 
 ### Atributos e domínios
 
@@ -62,9 +62,9 @@ Antes de usar o catálogo da USP, conferi a integridade dos arquivos com os cód
 | situação | onde fica o epicentro | terra (UF) · mar (até 370 km da costa) |
 | UF | estado do epicentro | 27 siglas do IBGE |
 
-## Formas de representação que testei
+## Formas de representação que testamos
 
-Antes de chegar ao mapa final, desenhei os mesmos dados de oito formas diferentes para comparar o que cada uma mostra e o que esconde:
+Antes de chegar ao mapa final, desenhamos os mesmos dados de oito formas diferentes para comparar o que cada uma mostra e o que esconde:
 
 ![Oito formas de representar os mesmos dados](saida/experimentos_formas_de_representacao.png)
 
@@ -79,7 +79,7 @@ Antes de chegar ao mapa final, desenhei os mesmos dados de oito formas diferente
 | 7 | Coroplético por contagem | usa unidades conhecidas | favorece os estados grandes (MG, MT, PA) |
 | 8 | **Coroplético por densidade** | corrige pela área: RN e CE se destacam | onde, dentro do estado, os sismos ocorrem |
 
-Escolhi a forma 4 para o mapa principal e a forma 8 para o mapa de detalhe. Também acrescentei um perfil vertical, porque nenhuma forma vista de cima consegue mostrar a profundidade dos sismos do Acre.
+Escolhemos a forma 4 para o mapa principal e a forma 8 para o mapa de detalhe. Também acrescentamos um perfil vertical, porque nenhuma forma vista de cima consegue mostrar a profundidade dos sismos do Acre.
 
 ## O mapa final
 
@@ -102,7 +102,7 @@ Escolhi a forma 4 para o mapa principal e a forma 8 para o mapa de detalhe. Tamb
 - Ceará: 221;
 - Rio Grande do Norte: 206.
 
-Quando divido pela área, o Nordeste setentrional se destaca. Ceará e Rio Grande do Norte somam 19% dos sismos em terra, em só 2,4% do território. O RN chega a 390 sismos rasos por 100 mil km², 2,6 vezes o Ceará e mais de 5 vezes Minas Gerais. O Sul concentra só 3% dos eventos em terra. No mar, a maioria está em frente ao Rio de Janeiro e a São Paulo.
+Quando dividimos pela área, o Nordeste setentrional se destaca. Ceará e Rio Grande do Norte somam 19% dos sismos em terra, em só 2,4% do território. O RN chega a 390 sismos rasos por 100 mil km², 2,6 vezes o Ceará e mais de 5 vezes Minas Gerais. O Sul concentra só 3% dos eventos em terra. No mar, a maioria está em frente ao Rio de Janeiro e a São Paulo.
 
 **Os maiores são profundos, e não são "brasileiros".** As maiores magnitudes do território estão na divisa entre Acre e Amazonas. São 45 sismos entre 356 e 661 km de profundidade, com magnitude de até 6,6 (20/01/2024). Eles não acontecem na placa Sul-Americana, mas dentro da placa de Nazca, que mergulha sob o continente a partir da fossa Peru–Chile.
 
@@ -125,12 +125,12 @@ Para comparar: desde 1724, o catálogo soma 22 sismos rasos de magnitude ≥ 5 n
 - **O mapa mostra onde houve registro, e não só onde houve sismo.** 93% dos eventos são posteriores a 1970 e 52% a 2010, por causa da expansão das redes sismográficas. Os sismos históricos foram localizados por relatos e aparecem onde já havia população.
 - **As magnitudes vêm de métodos diferentes.** O catálogo considera as escalas mb e mR equivalentes.
 - **Os eventos de 2024 a 2026 ainda são preliminares.**
-- **A faixa de 370 km é só uma aproximação da Zona Econômica Exclusiva.** Medi a partir da linha de costa, e não das linhas de base oficiais.
+- **A faixa de 370 km é só uma aproximação da Zona Econômica Exclusiva.** Medimos a partir da linha de costa, e não das linhas de base oficiais.
 
 ## Ferramentas
 
-- **Processamento e mapa:** fiz em Python, com pandas, NumPy e Matplotlib. Implementei as projeções, o teste de ponto-em-polígono e o cálculo de áreas, e validei os resultados com os valores oficiais do IBGE.
-- **QGIS:** os dados tratados estão em GeoJSON. Deixei estilos prontos para abrir as camadas no QGIS com a mesma simbologia do mapa.
+- **Processamento e mapa:** fizemos em Python, com pandas, NumPy e Matplotlib. Implementamos as projeções, o teste de ponto-em-polígono e o cálculo de áreas, e validamos os resultados com os valores oficiais do IBGE.
+- **QGIS:** os dados tratados estão em GeoJSON. Deixamos estilos prontos para abrir as camadas no QGIS com a mesma simbologia do mapa.
 
 ## Referências
 
