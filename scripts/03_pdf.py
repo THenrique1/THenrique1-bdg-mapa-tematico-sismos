@@ -230,11 +230,6 @@ story.append(P(
     f"redes sismográficas (como a RSBR). Os sismos históricos foram localizados "
     f"por relatos e aparecem onde já havia população. As magnitudes vêm de métodos diferentes (mb, mR, área "
     f"afetada, intensidade), e os {n_fdsn} eventos de 2024–2026 ainda são preliminares."))
-story.append(Spacer(1, 2))
-story.append(P(
-    "Processamento em Python (pandas, NumPy, Matplotlib); dados em GeoJSON, com estilos para o QGIS. "
-    "Repositório: <b>github.com/THenrique1/THenrique1-bdg-mapa-tematico-sismos</b>",
-    NOTA))
 
 
 # ------------------------------------------------------------------ página
@@ -267,8 +262,6 @@ def cabecalho(canv, doc):
     x_g = MARG + pdfmetrics.stringWidth("Grupo:", "Fira-SB", 8) + 3
     canv.setFont("Fira", 8)
     canv.drawString(x_g, y_l2, " · ".join(INTEGRANTES))
-    canv.setFillColor(TINTA2)
-    canv.drawRightString(LARG - MARG, y_l2, "Exercício de mapa temático · Banco de Dados Geográficos · dez. 2026")
     canv.setStrokeColor(LINHA)
     canv.setLineWidth(0.6)
     # faixa de números-chave
@@ -287,10 +280,6 @@ def cabecalho(canv, doc):
     canv.setStrokeColor(LINHA)
     canv.setLineWidth(0.6)
     canv.line(MARG, ALT - MARG - 26.5 * mm, LARG - MARG, ALT - MARG - 26.5 * mm)
-    # rodapé
-    canv.setFont("Fira", 6.6)
-    canv.setFillColor(TINTA2)
-    canv.drawRightString(LARG - MARG, MARG - 3.5 * mm, "1 / 2")
     canv.restoreState()
 
 
