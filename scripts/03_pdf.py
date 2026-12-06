@@ -246,6 +246,10 @@ col_w = (LARG - 2 * MARG - 2 * GUT) / 3
 col_h = ALT - 2 * MARG - TOPO
 
 
+INTEGRANTES = ["Tiago Henrique (23.2.8085)", "Luis Gustavo (23.2.8084)", "Eduardo E Gandra (23.2.8118)",
+               "Lívia Gandra (23.2.8107)"]
+
+
 def cabecalho(canv, doc):
     canv.saveState()
     canv.setFillColor(TINTA)
@@ -255,11 +259,16 @@ def cabecalho(canv, doc):
     canv.setFillColor(colors.HexColor("#3a3732"))
     canv.drawString(MARG + 62 * mm, ALT - MARG - 9 * mm,
                     "Mapa temático da sismicidade brasileira, 1724–2026: fontes, métodos e interpretação")
+    # integrantes do grupo (esquerda) e identificação da disciplina (direita)
+    y_l2 = ALT - MARG - 15.5 * mm
+    canv.setFont("Fira-SB", 8)
+    canv.setFillColor(TINTA)
+    canv.drawString(MARG, y_l2, "Grupo:")
+    x_g = MARG + pdfmetrics.stringWidth("Grupo:", "Fira-SB", 8) + 3
     canv.setFont("Fira", 8)
+    canv.drawString(x_g, y_l2, " · ".join(INTEGRANTES))
     canv.setFillColor(TINTA2)
-    canv.drawString(MARG, ALT - MARG - 15.5 * mm,
-                    "Exercício de criação de mapa temático · Banco de Dados Geográficos · dezembro de 2026 · "
-                    "o mapa está na página 2")
+    canv.drawRightString(LARG - MARG, y_l2, "Exercício de mapa temático · Banco de Dados Geográficos · dez. 2026")
     canv.setStrokeColor(LINHA)
     canv.setLineWidth(0.6)
     # faixa de números-chave

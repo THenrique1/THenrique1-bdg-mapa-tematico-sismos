@@ -1,6 +1,12 @@
 # O Brasil treme?
 ### Mapa temático da sismicidade brasileira (1724–2026)
 
+**Integrantes do grupo**
+- Tiago Henrique (23.2.8085)
+- Luis Gustavo (23.2.8084)
+- Eduardo E Gandra (23.2.8118)
+- Lívia Gandra (23.2.8107)
+
 ![Mapa dos sismos no Brasil, 1724–2026](saida/mapa_sismos_brasil.png)
 
 Este é o nosso trabalho para o exercício de criação de mapa temático da disciplina **Banco de Dados Geográficos**.
